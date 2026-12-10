@@ -87,6 +87,45 @@
   }
   if (data.developerUrl) $$('[data-dev-link]').forEach((link) => (link.href = data.developerUrl));
 
+  /* Coming soon ----------------------------------------------------- */
+  const upcoming = Array.isArray(data.upcoming) ? data.upcoming : [];
+  const ART = {
+    leaf: '<path d="M38 9C22.5 9.5 11 17.5 11 30.5c0 2.3.4 4.4 1.2 6.3C15.4 28 22 21.6 31 17.5c-7.4 5.4-12.6 11.6-15.3 20.4 2 .7 4.1 1.1 6.4 1.1C33.6 39 39.6 28.4 38 9Z" fill="currentColor"/>',
+    star: '<path d="M24 6c1.6 9.6 8.4 16.4 18 18-9.6 1.6-16.4 8.4-18 18-1.6-9.6-8.4-16.4-18-18 9.6-1.6 16.4-8.4 18-18Z" fill="currentColor"/><circle cx="38.5" cy="10" r="2.6" fill="currentColor" opacity=".75"/>'
+  };
+  const upcomingIcon = (item) => {
+    if (item.icon) return `<img src="${esc(item.icon)}" alt="" width="64" height="64">`;
+    if (ART[item.art]) return `<svg viewBox="0 0 48 48" aria-hidden="true">${ART[item.art]}</svg>`;
+    return `<span aria-hidden="true">${esc(String(item.name || '?').trim().charAt(0).toUpperCase())}</span>`;
+  };
+  const upcomingHtml = (item) => {
+    const [c1, c2] = Array.isArray(item.colors) ? item.colors : [];
+    const colours = [c1 && `--c1:${c1}`, c2 && `--c2:${c2}`].filter(Boolean).join(';');
+    return `
+    <article class="upcoming-card" id="${esc(item.id)}">
+      <div class="upcoming-top">
+        <div class="upcoming-icon"${colours ? ` style="${esc(colours)}"` : ''}>${upcomingIcon(item)}</div>
+        <span class="soon-pill"><i aria-hidden="true"></i>Coming soon</span>
+      </div>
+      <p class="upcoming-genre">${item.genre ? `${esc(item.genre)} · ` : ''}Android</p>
+      <h3 class="upcoming-name">${esc(item.name)}</h3>
+      <p class="upcoming-desc">${esc(item.description || 'Coming soon to Google Play.')}</p>
+      <div class="forge-bar" aria-hidden="true"><span></span></div>
+      <p class="forge-label">In the forge</p>
+    </article>`;
+  };
+  const upcomingList = $('#upcoming-list');
+  if (upcomingList && upcoming.length) upcomingList.innerHTML = upcoming.map(upcomingHtml).join('');
+
+  const countEl = $('#games-count');
+  if (countEl) {
+    const pad = (n) => String(n).padStart(2, '0');
+    const parts = [];
+    if (games.length) parts.push(`${pad(games.length)} ${games.length === 1 ? 'game' : 'games'} live on Google Play`);
+    if (upcoming.length) parts.push(`${pad(upcoming.length)} coming soon`);
+    if (parts.length) countEl.textContent = parts.join(' · ');
+  }
+
   /* Drag to scroll the screenshot strips with a mouse --------------- */
   $$('.game-shots').forEach((strip) => {
     let startX = 0;

@@ -75,5 +75,39 @@ window.TUMBLEFORGE = {
         }
       ]
     }
+  ],
+
+  /*
+    Coming soon: games and apps still in the forge. Each shows as a card
+    under the live games. When one launches on Google Play, delete it here
+    and add it to `games` above.
+
+    Fields:
+      name         shown on the card
+      genre        a short label, or '' to show just "Android"
+      description  one line about it, or '' to show "Coming soon to Google Play."
+      art          placeholder icon until there is a real one: leaf, star
+                   (anything else shows the first letter of the name)
+      colors       the placeholder icon's two background colours
+      icon         optional: a real icon's address, e.g. 'assets/astra.png'.
+                   When set, it replaces the placeholder.
+  */
+  upcoming: [
+    {
+      id: 'nutri-track',
+      name: 'Nutri Track',
+      genre: 'Nutrition',
+      description: '',
+      art: 'leaf',
+      colors: ['#4fcf8d', '#16603e']
+    },
+    {
+      id: 'astra',
+      name: 'Astra',
+      genre: '',
+      description: '',
+      art: 'star',
+      colors: ['#7a7cf5', '#191a55']
+    }
   ]
 };
