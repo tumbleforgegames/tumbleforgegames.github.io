@@ -579,17 +579,106 @@ footer[id] { scroll-margin-top: 88px; }
 .feature:hover .feature-icons span { background: var(--accent); color: var(--accent-ink); }
 
 .soon {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   margin-top: 14px;
   padding: clamp(20px, 2.2vw, 32px);
   border: 1px dashed rgba(255, 255, 255, 0.22);
   border-radius: var(--r-lg);
 }
+.soon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
 .soon-kicker { margin-bottom: 6px; font-size: 13px; color: var(--accent); }
 .soon-text { max-width: 30em; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.35; letter-spacing: -0.01em; }
+
+/* Coming-soon cards */
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin-top: clamp(20px, 2.2vw, 28px);
+}
+.upcoming-grid:empty { display: none; }
+.upcoming-card {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(260px, 21vw, 320px);
+  padding: 22px;
+  background: var(--panel-2);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--r-lg);
+  transition: transform 0.4s var(--ease), border-color 0.3s, background 0.3s;
+}
+.upcoming-card:hover { transform: translateY(-6px); border-color: rgba(255, 178, 36, 0.55); background: #232322; }
+.upcoming-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.upcoming-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 22%;
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--c1, #3a3a38), var(--c2, #1c1c1b));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 22px -12px rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font: 700 30px/1 var(--font-display);
+}
+.upcoming-icon svg { width: 58%; height: 58%; }
+.upcoming-icon img { width: 100%; height: 100%; object-fit: cover; }
+.soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 178, 36, 0.45);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.soon-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(255, 178, 36, 0.6);
+  animation: ember-pulse 2s ease-out infinite;
+}
+@keyframes ember-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 178, 36, 0.6); }
+  70%, 100% { box-shadow: 0 0 0 8px rgba(255, 178, 36, 0); }
+}
+.upcoming-genre { margin-top: auto; padding-top: 32px; font-size: 13px; color: var(--on-dark-2); }
+.upcoming-name {
+  margin-top: 6px;
+  font: 700 clamp(30px, 3vw, 42px)/1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.upcoming-desc { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: var(--on-dark-2); }
+.forge-bar {
+  position: relative;
+  height: 4px;
+  margin-top: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.forge-bar span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent), transparent) no-repeat;
+  background-size: 45% 100%;
+  animation: forge-sweep 2.8s ease-in-out infinite;
+}
+@keyframes forge-sweep {
+  from { background-position: -80% 0; }
+  to { background-position: 180% 0; }
+}
+.forge-label { margin-top: 10px; font-size: 12.5px; color: var(--on-dark-2); }
 
 .noscript-note { padding: 24px; text-align: center; }
 
@@ -756,7 +845,7 @@ footer[id] { scroll-margin-top: 88px; }
   .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
   .footer-contact { grid-column: 1 / -1; }
   .contact-mail { font-size: clamp(19px, 5.4vw, 36px); }
-  .soon { flex-direction: column; align-items: flex-start; }
+  .soon-head { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 640px) {
@@ -832,6 +921,9 @@ footer[id] { scroll-margin-top: 88px; }
   .js .reveal,
   .js .reveal.in { opacity: 1; animation: none; }
   .tiles span { animation: none; }
+  .soon-pill i { animation: none; }
+  .forge-bar span { animation: none; background-position: 40% 0; }
+  .upcoming-card { transition: none; }
   .js .wm-tumble .wm-l,
   .js .wm-forge .wm-l { animation: none; }
   .wm-l { transition: none; }
